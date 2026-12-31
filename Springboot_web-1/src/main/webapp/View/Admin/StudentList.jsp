@@ -5,13 +5,13 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Student Management - All Students</title>
+<title>All Enquiry</title>
 
-<!-- FontAwesome Icons साठी सीडीएन (Icons वापरण्यासाठी) -->
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
-    /* बेसिक पेज स्टाइलिंग */
+ 
     body {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         background-color: #f4f7f6;
@@ -48,7 +48,7 @@
         gap: 10px;
     }
 
-    /* स्टॅट्स बॉक्सेस (पेज भरलेलं दिसण्यासाठी टॉप कार्ड्स) */
+    
     .stats-container {
         display: flex;
         gap: 20px;
@@ -89,7 +89,7 @@
         opacity: 0.8;
     }
 
-    /* टेबल डिझाईन */
+   
     .table-responsive {
         overflow-x: auto;
     }
@@ -121,13 +121,13 @@
         font-size: 14px;
     }
 
-    /* टेबल होव्हर इफेक्ट */
+   
     tr:hover {
         background-color: #f8fafc;
         transition: 0.2s ease-in-out;
     }
 
-    /* बॅज स्टाइलिंग (जेंडर आणि कोर्ससाठी) */
+   
     .badge {
         padding: 5px 12px;
         border-radius: 20px;
@@ -175,7 +175,7 @@
 <%@ include file="AdminHeader.jsp" %>
    <div class="container">
    
-       <!-- १. टॉप हेडिंग आणि अ‍ॅक्शन बटण -->
+      
        <div class="header-bar">
            <h2><i class="fa-solid fa-users"></i> Registered Student Details</h2>
            <a href="/signup" class="btn-add"><i class="fa-solid fa-user-plus"></i> Add New Student</a>
@@ -225,7 +225,7 @@
                            <td><span class="badge badge-course">${stud.course}</span></td>
                            <td class="password-text">${stud.password}</td>
                            <td><a href="studentEdit?sid=${stud.sid}">Modify</a></td>
-                            <td>${stud.stetus}</td>
+                            <td>${stud.status}</td>
 						 
                            
                        </tr>

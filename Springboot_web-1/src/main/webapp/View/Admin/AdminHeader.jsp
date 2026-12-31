@@ -92,7 +92,7 @@
             <a class="nav-link" href="/viewAllStudentsPage"> View All Student</a>
         </li>
          <li class="nav-item">
-            <a class="nav-link" href="#">View Enquiry</a>
+            <a class="nav-link" href="ViewAllEnquiry">View All Enquiry</a>
         </li>
            <li class="nav-item">
             <a class="nav-link" href="/home">LogOut</a>

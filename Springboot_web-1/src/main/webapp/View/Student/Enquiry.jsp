@@ -1,4 +1,4 @@
--<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -26,22 +26,22 @@
      <jsp:include page="StudentHeader.jsp" />
     <div class="form-container">
         <h2>Enquiry From</h2>
-        <form action="/savaEnqueryData" method="POST">
+        <form action="/saveEnquiryData" method="POST">
             
             <!-- Basic Info -->
             <div class="form-group">
                 <label>SID</label>
-                <input type="text" id ="sid"name="sid" value="${std.sid}" />
+                <input type="text" id ="sid"name="sid" readonly= "readonly" style="width:50%" value="${std.sid}" />
             </div>
                  <div class="form-group">
                 <label>Message</label>
-                <textarea name="message" rows="3" placeholder="Enter your full address"></textarea>
+                <textarea name="message" rows="3" style="width:100% ; height:150px" placeholder="Enter your full address"></textarea>
             </div>
             
             
                   <div class="form-group">
                 <label>Date</label>
-                <input type="date" name="dob" required />
+                <input type="date" name="edate" required />
             </div>
             
                     <div class="form-group">
@@ -50,7 +50,7 @@
             </div>
             <button type="submit" class="btn-submit">Send</button>
         <br>
-        <div>${msgg}</div>
+        <div>${msg}</div>
         </form>
     </div>
 

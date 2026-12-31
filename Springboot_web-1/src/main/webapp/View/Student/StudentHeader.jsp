@@ -95,7 +95,7 @@
             <a class="nav-link" href="EnquiryFrom?sid=${std.sid }">Enquiry</a>
         </li>
          <li class="nav-item">
-            <a class="nav-link" href="#">My Enquirys</a>
+            <a class="nav-link" href="MyEnquiry?sid=${std.sid }">My Enquirys</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" href="#">Change Password</a>

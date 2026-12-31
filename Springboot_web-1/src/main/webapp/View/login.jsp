@@ -41,7 +41,8 @@
              <button type="button" class="btn-submit">Register</button>
              <div>${std}</div>
              <div>${errorMas}</div>
-             <div></div>
+             
+             <div><a href="forgotPassword" class="text-decoration-none small">Forgot Password?</a></div>
              
         </form>
     </div>

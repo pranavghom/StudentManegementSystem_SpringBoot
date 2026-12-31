@@ -26,7 +26,7 @@
      <jsp:include page="StudentHeader.jsp" />
     <div class="form-container">
         <h2>Student Registration Edit</h2>
-        <form action="/MyPrifileEditSuccess?sid=${std.sid }" method="POST">
+        <form action="/MyProfileEditSuccess?sid=${std.sid }" method="POST">
             
             <!-- Basic Info -->
             <div class="form-group">
