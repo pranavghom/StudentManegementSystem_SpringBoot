@@ -213,7 +213,7 @@ body {
 
 .feature-card h3 {
     font-size: 18px;
-    margin-bottom: 12px;
+    margin-bottom: 13px;
 }
 
 .feature-card p {

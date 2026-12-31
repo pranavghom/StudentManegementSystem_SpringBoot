@@ -1,0 +1,226 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin All Enquiry</title>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f7f6;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 30px auto;
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+   
+    .header-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #eef2f5;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .header-bar h2 {
+        color: #2c3e50;
+        margin: 0;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    
+    .stats-container {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        flex: 1;
+        background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        color: white;
+        padding: 18px 20px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 4px 10px rgba(37, 117, 252, 0.2);
+    }
+
+    .stat-card.green {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .stat-info h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0.9;
+    }
+
+    .stat-info p {
+        margin: 5px 0 0 0;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .stat-card i {
+        font-size: 30px;
+        opacity: 0.8;
+    }
+
+    /* टेबल डिझाईन */
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        background-color: #ffffff;
+    }
+
+    th {
+        background-color: #34495e;
+        color: #ffffff;
+        text-align: left;
+        padding: 14px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    th:first-child { border-top-left-radius: 8px; }
+    th:last-child { border-top-right-radius: 8px; }
+
+    td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #eef2f5;
+        color: #4a5568;
+        font-size: 14px;
+    }
+
+    /* टेबल होव्हर इफेक्ट */
+    tr:hover {
+        background-color: #f8fafc;
+        transition: 0.2s ease-in-out;
+    }
+
+    /* बॅज स्टाइलिंग (जेंडर आणि कोर्ससाठी) */
+    .badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-course {
+        background-color: #e0f2fe;
+        color: #0369a1;
+    }
+
+    .badge-gender {
+        background-color: #f1f5f9;
+        color: #475569;
+    }
+
+    .password-text {
+        font-family: monospace;
+        letter-spacing: 1px;
+        color: #888;
+    }
+
+    /* बटण स्टाइल */
+    .btn-add {
+        background-color: #27ae60;
+        color: white;
+        padding: 10px 18px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .btn-add:hover {
+        background-color: #219150;
+    }
+</style>
+</head>
+<body>
+   
+
+<%@ include file="AdminHeader.jsp" %>
+   <div class="container">
+   
+      
+       <div class="header-bar">
+           <h2><i class="fa-solid fa-users"></i> All Enquiry</h2>
+           <a href="/signup" class="btn-add"><i class="fa-solid fa-user-plus"></i> </a>
+       </div>
+
+      
+       
+
+       <!-- ३. Main table -->
+       <div class="table-responsive">
+           <table>
+               <thead>
+                   <tr>
+                       <th>EID</th>
+                       <th>Name</th>
+                       <th>Email</th>
+                       <th>Message</th>
+                       <th>Date</th>
+                       <th>Remark</th>
+                        
+                      
+                   </tr>
+               </thead>
+               <tbody>
+                   <c:forEach var="enq" items="${enqlist}"> 
+                       <tr>
+                           <td><strong>${enq.eid}</strong></td>
+                            <td><strong>${enq.getStudent().getName()}</strong></td>
+                          <td><strong>${enq.getStudent().getEmail()}</strong></td>
+                           <td><strong>${enq.message}</strong></td>
+                         <td><strong>${enq.edate}</strong></td>
+                          <td><strong>${enq.remark}</strong></td>
+                         
+                         
+                         
+                          
+						 
+                           
+                       </tr>
+                   </c:forEach>
+               </tbody>
+           </table>
+       </div>
+
+   </div>
+  
+</body>
+</html>
