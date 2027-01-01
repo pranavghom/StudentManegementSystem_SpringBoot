@@ -202,7 +202,7 @@
                    <c:forEach var="enq" items="${enq_list}"> 
                        <tr>
                            <td><strong>${enq.eid}</strong></td>
-                            <td><strong>${enq.sid}</strong></td>
+                            <td><strong>${enq.student.sid}</strong></td>
                           <td><strong>${enq.message}</strong></td>
                          <td><strong>${enq.edate}</strong></td>
                           <td><strong>${enq.remark}</strong></td>

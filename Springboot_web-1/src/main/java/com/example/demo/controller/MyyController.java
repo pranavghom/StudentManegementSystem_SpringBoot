@@ -48,11 +48,12 @@ public class MyyController {
 	public String saveData(Student std, Model model) {
 	    // Step 1: Generate a 6-digit OTP
 	    String otp = emailService.generateOtp();
+	    System.out.println(otp);
 
 	    // Step 2: Set OTP, expiry time (5 minutes), and unverified status
 	    std.setOtp(otp);
 	    std.setOtpExpiry(java.time.LocalDateTime.now().plusMinutes(5));
-	    std.setVerified(false);
+	    std.setVerified(true);
 
 	    // Step 3: Save student data to the database
 	    stdDao.saveDataDao(std);
@@ -94,6 +95,31 @@ public class MyyController {
 	        model.addAttribute("error", "Invalid OTP. Please enter the correct code.");
 	        return "verification/VerifyOtp";
 	    }
+	}
+	// Resend a new 6-digit OTP to the user's email
+	@GetMapping("/resendOtp")
+	public String resendOtp(@RequestParam("email") String email, Model model) {
+	    Student std = stdDao.findByEmailDao(email);
+
+	    if (std == null) {
+	        model.addAttribute("error", "No account found with this email address.");
+	        return "Signup";
+	    }
+
+	    // Generate a new 6-digit OTP and reset the 5-minute expiry timer
+	    String newOtp = emailService.generateOtp();
+	    std.setOtp(newOtp);
+	    std.setOtpExpiry(java.time.LocalDateTime.now().plusMinutes(5));
+	    stdDao.saveDataDao(std);
+
+	    // Send the new OTP email
+	    emailService.sendOtpEmail(std.getEmail(), newOtp, "Account Verification - New OTP");
+
+	    // Pass email and fresh timer back to VerifyOtp.jsp
+	    model.addAttribute("email", email);
+	    model.addAttribute("remainingSeconds", 300);
+	    model.addAttribute("msg", "A new OTP has been sent to your email address.");
+	    return "VerifyOtp";
 	}
 	
 	

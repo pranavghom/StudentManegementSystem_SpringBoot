@@ -150,7 +150,7 @@ h2 {
     </p>
 
     <form action="/verifyOtp" method="post">
-
+<input type="hidden" name="email" value="${email}">
         <input
             type="text"
             name="otp"
@@ -175,7 +175,7 @@ h2 {
 
     <div class="resend">
         Didn't receive OTP?
-        <a href="/resendOtp">Resend OTP</a>
+        <a href="/resendOtp?email=${email}">Resend OTP</a>
     </div>
 
 </div>

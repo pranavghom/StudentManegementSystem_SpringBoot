@@ -33,13 +33,23 @@ public String enquiryFrom(@RequestParam("sid") int sid , Model model) {
 	
 }
 	@PostMapping("/saveEnquiryData")
-	public String saveEnquiryData(Enquiry enq ,Model model) {
-		enqDao.saveEnquiryDataDao(enq);
-		model.addAttribute("msg","Enquiry Save succsessfully");
-		 
-		return "Student/Enquiry";
-	}
-	
+	public String saveEnquiryData(Enquiry enq,
+	                              @RequestParam("sid") int sid,
+	                              Model model) {
+	    // 1. Fetch the Student object using sid
+	    Student std = stdDao.getStudentDao(sid);
+
+	    // 2. Attach the Student object to Enquiry (sets the 'sid' foreign key)
+	    enq.setStudent(std);
+
+	    // 3. Save the enquiry
+	    enqDao.saveEnquiryDataDao(enq);
+
+	    // 4. Pass 'std' back so ${std.sid} stays populated on Enquiry.jsp
+	    model.addAttribute("std", std);
+	    model.addAttribute("msg", "Enquiry saved successfully.");
+
+	    return "Student/Enquiry";}
 	@RequestMapping("/MyEnquiry")
 	public String myEnquiry(@RequestParam("sid") int sid, Model model) {
 		List<Enquiry> enq_list = enqDao.myEnquiryDao(sid);
@@ -58,7 +68,22 @@ public String enquiryFrom(@RequestParam("sid") int sid , Model model) {
 		
 	}
 	
+	@RequestMapping("/SetRemark")
+	public String setRemark(@RequestParam("eid")int eid ,Model model) {
+		Enquiry enq = enqDao.getEnquiry(eid);
+		model .addAttribute("enq",enq);
+		
+		return"Admin/SetRemark";
+	}
 	
+	@PostMapping("/setRemarkSucsses")
+	public String setRemarkSucsses(@RequestParam("eid")int eid , Enquiry enq , Model model) {
+	Enquiry result=	enqDao.setREmarkSuccsessDao(eid, enq);
+	//model.addAttribute(null, result)
+	
+	return "Admin/setRemark";
+	
+	}
 		
 }
 

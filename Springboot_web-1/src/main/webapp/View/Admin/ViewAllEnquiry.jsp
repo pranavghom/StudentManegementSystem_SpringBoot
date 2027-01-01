@@ -208,6 +208,7 @@
                            <td><strong>${enq.message}</strong></td>
                          <td><strong>${enq.edate}</strong></td>
                           <td><strong>${enq.remark}</strong></td>
+                          <td><a href="/SetRemark?eid=${enq.eid}">SetRemark</a></td>
                          
                          
                          

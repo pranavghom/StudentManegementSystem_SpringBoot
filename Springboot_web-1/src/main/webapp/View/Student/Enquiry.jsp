@@ -41,12 +41,12 @@
             
                   <div class="form-group">
                 <label>Date</label>
-                <input type="date" name="edate" required />
+                <input type="date" name="edate" value="<%= java.time.LocalDate.now() %>" required />
             </div>
             
                     <div class="form-group">
                 <label>Remark</label>
-                <input type="text" id= "remark" name="remark"  required />
+                <input type="text" id= "remark"  value="Not Set" readonly= "readonly" name="remark"  required />
             </div>
             <button type="submit" class="btn-submit">Send</button>
         <br>

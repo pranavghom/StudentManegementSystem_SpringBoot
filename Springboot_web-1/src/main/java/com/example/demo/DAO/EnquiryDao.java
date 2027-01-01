@@ -1,6 +1,7 @@
 	package com.example.demo.DAO;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -36,4 +37,25 @@ public class EnquiryDao {
 		
 		
 	}
+	
+	public Enquiry getEnquiry(int eid) {
+		Enquiry enq = enqRepo.findById(eid).get();
+		
+		
+		
+		return enq;
+		
+	}
+	public Enquiry setREmarkSuccsessDao(int eid , Enquiry enq ) {
+		Optional<Enquiry> result = enqRepo.findById(eid);
+		if(result.isPresent()) {
+			return enqRepo.save(enq);
+		}
+		
+		return null;
+		
+		
+	}
+	
+	
 }
